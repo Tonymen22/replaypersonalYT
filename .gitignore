@@ -1,0 +1,8 @@
+# Exportaciones personales
+*.[zZ][iI][pP]
+*.[jJ][sS][oO][nN]
+*.tgz
+*.tar.gz
+[Tt]akeout*/
+upload/
+.DS_Store

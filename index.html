@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#211630" />
+    <meta
+      name="description"
+      content="Explora tus años en YouTube con Google Takeout. Descubre tus canales favoritos, videos más repetidos, búsquedas y rachas desde tu navegador."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>REPLAY · Tu historia en YouTube</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main id="replay">
+      <noscript>Activa JavaScript para analizar tu historial en el navegador.</noscript>
+      <div class="shell">
+        <div class="row spread">
+          <div class="titlebar">
+            <span class="discmark">▶</span><span class="brand">REPLAY</span>
+          </div>
+          <span class="tiny">YouTube Edition</span>
+        </div>
+        <div data-yt="home">
+          <div class="poster cover">
+            <div class="label">Una vuelta por tu historial</div>
+            <div class="tape">
+              <h1>¿Otra vez<br />ese video?</h1>
+              <svg viewBox="0 0 120 130" aria-hidden="true">
+                <g transform="rotate(12 60 65)" stroke="#211630" stroke-width="4">
+                  <rect x="19" y="11" width="90" height="99" rx="14" fill="#bba7ff" />
+                  <rect x="11" y="19" width="90" height="99" rx="14" fill="#dfff61" />
+                  <rect x="3" y="27" width="90" height="99" rx="14" fill="#ffac99" />
+                  <circle cx="48" cy="76" r="33" fill="#211630" />
+                  <path fill="#fff9ee" d="M38 54L67 76L38 98Z" />
+                  <path fill="#77e3e8" d="M92 1L98 20L117 26L98 32L92 51L86 32L67 26L86 20Z" />
+                </g>
+              </svg>
+            </div>
+            <div class="subtitle">
+              Vuelve a tu primer video, descubre tus canales de cada año y encuentra las búsquedas
+              que repetías sin darte cuenta.
+            </div>
+            <label class="pick"
+              >Elegir ZIP o JSON de Takeout<input
+                data-yt="file"
+                type="file"
+                multiple
+                accept=".zip,.json,application/zip,application/json,application/x-zip-compressed"
+                aria-label="Seleccionar archivos de Takeout"
+            /></label>
+            <p class="tiny">
+              Tus archivos se leen en este dispositivo. El historial se borra de la vista al salir o
+              recargar.
+            </p>
+          </div>
+          <p data-yt="status" role="status"></p>
+          <button data-yt="demo" class="wide">Probar con datos ficticios</button>
+          <details>
+            <summary>Cómo preparar el archivo</summary>
+            <p>
+              En
+              <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer"
+                >Google Takeout</a
+              >
+              elige YouTube y YouTube Music. Selecciona solo Historial y cambia su formato a JSON.
+              Descarga el ZIP y ábrelo aquí desde Archivos.
+            </p>
+            <p>
+              También puedes elegir juntos los JSON de reproducciones y búsquedas, o cargar solo
+              uno.
+            </p>
+          </details>
+        </div>
+        <div data-yt="app" hidden>
+          <div class="row spread tools">
+            <span data-yt="source" class="tiny"></span
+            ><button data-yt="exit">Salir y borrar</button>
+          </div>
+          <div class="row tabs" data-yt="nav"></div>
+          <div class="row filters">
+            <select data-yt="year" aria-label="Año"></select
+            ><select data-yt="zone" aria-label="Zona horaria"></select>
+          </div>
+          <div class="row filters">
+            <input
+              type="search"
+              data-yt="query"
+              placeholder="Buscar en esta vista"
+              aria-label="Buscar"
+            /><select data-yt="kind" aria-label="Actividad">
+              <option value="view">Reproducciones</option>
+              <option value="search">Búsquedas</option>
+              <option value="ads">Publicidad</option>
+              <option value="other">Otra actividad</option>
+              <option value="all">Archivo completo</option>
+            </select>
+          </div>
+          <div data-yt="body" aria-live="polite"></div>
+          <div data-yt="foot" class="tiny note"></div>
+          <details>
+            <summary>Cómo se cuentan los datos</summary>
+            <p>
+              Una aparición de un video con identificador de YouTube cuenta como una reproducción.
+              Puede incluir reproducciones parciales o automáticas. Takeout no indica cuántos
+              minutos viste.
+            </p>
+            <p>
+              Los videos se agrupan por identificador y los canales por su enlace o nombre
+              disponible. Las búsquedas se agrupan sin distinguir mayúsculas. Los anuncios
+              identificados y otras acciones se pueden consultar en Historial. El archivo completo
+              conserva las filas de ambos historiales, incluso si una actividad figura en los dos.
+            </p>
+          </details>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
