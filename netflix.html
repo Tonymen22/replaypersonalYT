@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://tonymen22.github.io/replaypersonalYT/netflix.html" />
+    <meta property="og:url" content="https://tonymen22.github.io/replaypersonalYT/netflix.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:image" content="https://tonymen22.github.io/replaypersonalYT/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="REPLAY · Tus historias de Netflix, Spotify y YouTube" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>REPLAY · Netflix</title>
+    <meta
+      name="description"
+      content="Descubre qué series marcaron cada año, tu mayor maratón y los títulos a los que volviste. Abre tu historial de Netflix en privado."
+    />
+    <meta name="theme-color" content="#151519" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta property="og:title" content="REPLAY · Netflix" />
+    <meta
+      property="og:description"
+      content="Descubre qué series marcaron cada año, tu mayor maratón y los títulos a los que volviste. Abre tu historial de Netflix en privado."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./replay.css" />
+
+    <script defer src="./viewing.js"></script>
+    <script defer src="./guatemala.js"></script>
+    <script defer src="./share.js"></script>
+    <script defer src="./netflix.js"></script>
+  </head>
+  <body class="netflix">
+    <header class="mast">
+      <a href="./" class="logo" aria-label="Inicio de Replay"><i></i>REPLAY</a
+      ><a href="./" class="help">Volver al inicio</a>
+    </header>
+    <main id="replay" class="netflix">
+      <noscript>Activa JavaScript para abrir tu historial.</noscript>
+      <div class="import" id="welcome">
+        <div class="stage">
+          <div class="object tv" aria-hidden="true">
+            <div class="screen"><i></i></div>
+            <div class="knobs"><i></i><i></i><b></b></div>
+          </div>
+        </div>
+        <div class="introtext">
+          <h1>Netflix</h1>
+          <p>
+            ¿Qué serie te hizo decir «un capítulo más»? Vuelve a tus primeros episodios y descubre
+            la que dominó cada año.
+          </p>
+          <div class="tip">
+            Usa el archivo que descargaste de tu perfil de Netflix. Suele llamarse
+            NetflixViewingHistory.csv.
+          </div>
+          <label class="pick"
+            >Elegir mi archivo<input
+              type="file"
+              id="file"
+              accept=".csv,text/csv"
+              aria-label="Elegir mi archivo"
+          /></label>
+          <p role="status" id="message"></p>
+          <button id="demo" class="wide">Ver un ejemplo</button>
+          <details class="how">
+            <summary>¿Todavía no tienes tu archivo?</summary>
+            <ol>
+              <li>
+                Abre
+                <a
+                  href="https://www.netflix.com/viewingactivity"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Netflix en tu navegador ↗</a
+                >
+                y elige tu perfil.
+              </li>
+              <li>
+                En <b>Cuenta → Perfiles</b>, busca tu historial de contenido visto. Al final de la
+                lista pulsa <b>Descargar todo</b>.
+              </li>
+              <li>
+                Regresa aquí y elige el archivo CSV en Descargas. En iPhone, búscalo en Archivos.
+              </li>
+            </ol>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://help.netflix.com/es/node/101917"
+              >Consultar la guía de Netflix ↗</a
+            >
+          </details>
+          <details>
+            <summary>Pegar el contenido del CSV</summary>
+            <textarea
+              id="paste"
+              rows="4"
+              placeholder="Incluye la primera línea con los nombres de las columnas."
+              aria-label="Texto del historial"
+            ></textarea
+            ><button id="read" class="wide">Leer historial</button>
+          </details>
+          <p class="tiny">El archivo se procesa solo en tu dispositivo.</p>
+          <button class="wide" id="publicChart">Explorar el Top 10 de Guatemala</button>
+        </div>
+      </div>
+      <div class="shell" hidden id="session">
+        <div class="row spread tools">
+          <span id="source"></span><button id="close">Cerrar resumen</button>
+        </div>
+        <nav aria-label="Explorar Netflix" id="nav" class="row tabs"></nav>
+        <div id="period" class="row filters">
+          <select aria-label="Período" id="year"></select>
+          <details class="zone" id="settings">
+            <summary>Fechas</summary>
+            <select aria-label="Orden de las fechas" id="format">
+              <option value="mdy">Mes / día / año</option>
+              <option value="dmy">Día / mes / año</option>
+            </select>
+          </details>
+        </div>
+        <div id="warning" role="status"></div>
+        <div id="controls"></div>
+        <section id="results" aria-live="polite"></section>
+        <details id="about">
+          <summary>Cómo se calculan las cifras</summary>
+          <p>
+            Cada fila cuenta como una reproducción, aunque hayas visto solo una parte. El archivo no
+            indica la duración ni la hora. Una maratón reúne al menos tres títulos de episodio
+            distintos de la misma serie en una fecha. Puede haber pausas.
+          </p>
+          <p>
+            Las temporadas explícitas se agrupan por serie. Las demás se estiman por el nombre del
+            capítulo o por títulos que comparten un prefijo. En Historial puedes ajustar las
+            agrupaciones durante esta sesión. «Otros títulos» puede incluir películas, especiales y
+            capítulos sueltos.
+          </p>
+          <p>
+            El calendario usa la fecha del archivo. Si faltan fechas, las entradas siguen en el
+            historial general. El Top 10 de Guatemala usa datos públicos independientes.
+          </p>
+        </details>
+        <button id="up" class="wide">Volver al menú de Netflix ↑</button>
+      </div>
+    </main>
+    <footer>
+      <span>REPLAY</span
+      ><a
+        href="https://github.com/Tonymen22/replaypersonalYT"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Código e instrucciones</a
+      >
+    </footer>
+  </body>
+</html>

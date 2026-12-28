@@ -696,3 +696,6 @@
     list(hits, entry);
   }
 })();
+
+// Un enlace de ejemplo solo activa datos ficticios.
+if (location.hash === "#demo") document.querySelector('[data-sp="demo"]').click();

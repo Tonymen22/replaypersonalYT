@@ -6,3 +6,8 @@
 [Tt]akeout*/
 upload/
 .DS_Store
+*.[cC][sS][vV]
+*.tsv
+.env
+.env.*
+node_modules/

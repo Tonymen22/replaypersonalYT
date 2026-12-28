@@ -1,20 +1,38 @@
-# REPLAY · Spotify y YouTube
+[![REPLAY · Tu historia en Netflix, Spotify y YouTube](./preview.png)](https://tonymen22.github.io/replaypersonalYT/)
 
-[**Abrir REPLAY**](https://tonymen22.github.io/replaypersonalYT/) · [Mi música](https://tonymen22.github.io/replaypersonalYT/spotify.html) · [Mis videos](https://tonymen22.github.io/replaypersonalYT/youtube.html)
+# REPLAY · Netflix, Spotify y YouTube
 
-¿Qué canción escuchabas hace cinco años? ¿Cuál fue el primer canal que aparece en tu historial? REPLAY convierte tus descargas de Spotify y YouTube en historias, rankings y recuerdos por año. Funciona en el navegador del teléfono y de la computadora.
+**[Abrir REPLAY](https://tonymen22.github.io/replaypersonalYT/)** · Español · Para teléfono y computadora · Análisis local
 
-**Para probarlo ahora**, elige una plataforma y pulsa **Ver un ejemplo**. Las dos demos usan datos ficticios. Cuando tengas tu descarga, pulsa **Usar mi archivo** y luego **Elegir mi archivo**.
+¿Qué serie veías hace diez años? ¿Qué canción escuchaste en un solo día más veces de las que recuerdas? REPLAY convierte los historiales que descargas de tus plataformas en tarjetas, gráficos y recuerdos por año. Tus archivos se quedan en tu navegador.
+
+## Pruébalo sin descargar nada
+
+| Demo interactiva                                                          | Qué vas a descubrir                                       | Archivo personal      |
+| ------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------- |
+| [Netflix](https://tonymen22.github.io/replaypersonalYT/netflix.html#demo) | Tus series por temporada, maratones y rachas              | CSV de un perfil      |
+| [Spotify](https://tonymen22.github.io/replaypersonalYT/spotify.html#demo) | Tus artistas, tiempo de escucha y canciones que volvieron | ZIP o JSON de Spotify |
+| [YouTube](https://tonymen22.github.io/replaypersonalYT/youtube.html#demo) | Tus canales, videos y búsquedas por año                   | ZIP o JSON de Takeout |
+
+Las tres demos usan ejemplos ficticios. Para ver tus resultados, pulsa **Usar mi archivo** y después **Elegir mi archivo**.
 
 ## Guía rápida
 
-1. Descarga tu historial siguiendo los pasos de Spotify o YouTube que aparecen abajo.
-2. Abre [REPLAY](https://tonymen22.github.io/replaypersonalYT/), elige la plataforma y pulsa **Elegir mi archivo**. Selecciona el ZIP tal como lo recibiste.
-3. Avanza con **Siguiente**. Cambia **Todos los años** por un año concreto para ver su resumen. Puedes ajustar la zona horaria en **Horario**.
+1. Descarga tu historial siguiendo los pasos de tu plataforma.
+2. Abre [REPLAY](https://tonymen22.github.io/replaypersonalYT/), elige la plataforma y pulsa **Elegir mi archivo**. Selecciona el CSV de Netflix o el ZIP de Spotify o YouTube tal como lo recibiste.
+3. Avanza con **Siguiente**. Cambia **Todos los años** por un año concreto para ver su resumen. En Netflix puedes ajustar el orden de las fechas. En Spotify y YouTube puedes cambiar la zona horaria en **Horario**.
 4. Para compartir solo una tarjeta, pulsa **Guardar o compartir**. Revisa su contenido antes de enviarla. Dependiendo del navegador, se abrirá el menú de compartir o se descargará una imagen PNG.
 5. Pulsa **Cerrar resumen** para limpiar la sesión. Tu descarga original se conserva.
 
 > Para compartir la experiencia con amigos, envíales el [enlace de REPLAY](https://tonymen22.github.io/replaypersonalYT/). Cada persona abre su propio archivo.
+
+### Netflix
+
+1. Abre [tu actividad de visualización](https://www.netflix.com/viewingactivity) en el navegador y selecciona el perfil que quieras explorar. También puedes entrar por **Cuenta → Perfiles → Historial de contenido visto**.
+2. Al final de la lista pulsa **Descargar todo**. Busca el archivo CSV, normalmente llamado `NetflixViewingHistory.csv`, en Descargas o en la app Archivos.
+3. En [Mis series](https://tonymen22.github.io/replaypersonalYT/netflix.html) pulsa **Elegir mi archivo**. También puedes pegar el texto completo del CSV con sus encabezados. Si las fechas son ambiguas, indica si aparece primero el día o el mes.
+
+[Guía de descarga de Netflix](https://help.netflix.com/es/node/101917)
 
 ### Spotify
 
@@ -31,7 +49,17 @@ El historial básico puede incluir menos meses y carecer de datos sobre álbumes
 3. Pulsa **Siguiente paso**, elige una exportación en ZIP y descárgala cuando esté lista.
 4. Ábrela en [Mis videos](https://tonymen22.github.io/replaypersonalYT/youtube.html). También puedes elegir los JSON de reproducciones y búsquedas, juntos o por separado.
 
-## Qué puedes descubrir
+## Tu Netflix en el tiempo
+
+- **Resumen** muestra tus primeros títulos disponibles, el día más activo, tu mayor maratón, rachas, repeticiones y regresos tras al menos 90 días.
+- **Series** permite abrir una serie, filtrar por temporada y consultar sus episodios con fecha. El orden depende de las reproducciones, no de los minutos.
+- **Hábitos** muestra el día favorito de la semana y un calendario mensual interactivo. **Épocas** compara los tres primeros puestos de cada año y los estrenos en tu propio historial.
+- **Historial** conserva títulos y fechas, incluso si falta un nombre de serie o la fecha es ilegible. En **Detalle y agrupación** puedes unir o separar grupos durante la sesión.
+- **Top 10 GT** permite comparar tu semana con las series de Guatemala. Se puede abrir sin archivo personal. Incluye 286 semanas del 4 de julio de 2021 al 20 de diciembre de 2026. Es una instantánea histórica de [Netflix Tudum](https://www.netflix.com/tudum/top10/guatemala/tv). La comparación depende del nombre y puede perder coincidencias entre idiomas.
+
+Cada fila cuenta como una reproducción, incluso si fue parcial. Una maratón significa tres o más títulos de episodio diferentes de una misma serie y fecha. Netflix no aporta la duración ni la hora en este CSV. Las temporadas explícitas se identifican por su nombre. Cuando faltan, se sugieren grupos por marcadores de episodio o por cuatro o más subtítulos distintos con un prefijo común. Puede haber películas de una misma saga dentro de un grupo sugerido. «Otros títulos» incluye películas, especiales y posibles episodios sueltos.
+
+## Spotify y YouTube
 
 | Vista               | Spotify                                                                                                                                                                                  | YouTube                                                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -54,14 +82,21 @@ El historial básico puede incluir menos meses y carecer de datos sobre álbumes
 
 El navegador lee los archivos en memoria. REPLAY no envía el historial a un servidor, no requiere una cuenta propia y no utiliza analítica ni almacenamiento persistente. Las ilustraciones se generan localmente. Los enlaces externos abren el servicio correspondiente. Solo se crea una imagen de los resultados al pedirla.
 
-El ZIP puede contener información personal. Mantenlo fuera del repositorio. Las reglas de Git excluyen ZIP, JSON y carpetas de exportación habituales.
+El ZIP puede contener información personal. Mantenlo fuera del repositorio. Las reglas de Git excluyen CSV, ZIP, JSON y carpetas de exportación habituales.
 
 ## Si el archivo no abre
 
 - **En el teléfono**, busca el ZIP en Descargas o en la app Archivos. Si el navegador no lo descomprime, extrae su contenido y selecciona los JSON del historial.
+- **Netflix** acepta un CSV de hasta 32 MiB con columnas de título y fecha. Si un año se ve mal, abre **Fechas**.
 - **Spotify** reconoce archivos como `Streaming_History_Audio_2024.json`, `Streaming_History_Video_2024.json` y `StreamingHistory_music_0.json`. Selecciona una sola copia de cada período.
 - **YouTube** requiere el historial en JSON. Si recibiste HTML, repite la exportación con el formato indicado.
 - El límite de los JSON seleccionados es de 320 MiB sin comprimir por sesión. En teléfonos con poca memoria, prueba con menos años. Para ZIP cifrados, ZIP64 o compresión incompatible, extrae primero los JSON. Usa una versión reciente de tu navegador.
+
+## Compartir y colaborar
+
+El botón **Compartir REPLAY** del inicio envía el enlace público o lo copia al portapapeles. Para compartir una experiencia concreta, usa los enlaces de demo de esta página. Las tarjetas PNG pueden mostrar títulos y fechas personales. Revísalas antes de compartirlas.
+
+¿Encontraste un problema? [Abre una incidencia](https://github.com/Tonymen22/replaypersonalYT/issues/new/choose) con el navegador, tamaño de pantalla y pasos para reproducirlo. Usa datos inventados y evita adjuntar tu historial, capturas privadas o identificadores de cuenta.
 
 ## Desarrollo y publicación
 
@@ -73,20 +108,21 @@ Desde la raíz del proyecto, inicia un servidor local con Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre [localhost:8000](http://localhost:8000). Para ejecutar las pruebas de Spotify con datos inventados, usa Node.js 22 o posterior.
+Abre [localhost:8000](http://localhost:8000). Para ejecutar las pruebas de Netflix y Spotify con datos inventados, usa Node.js 22 o posterior.
 
 ```sh
-node --test tests/music.test.cjs
+node --test tests/*.cjs
 ```
 
-| Archivos                                 | Responsabilidad                                           |
-| ---------------------------------------- | --------------------------------------------------------- |
-| `index.html`, `menu.js`                  | Inicio y ayuda                                            |
-| `spotify.html`, `music.js`, `spotify.js` | Lectura, estadísticas e interfaz musical                  |
-| `youtube.html`, `app.js`                 | Lectura y exploración de Takeout                          |
-| `archive.js`, `share.js`                 | Extracción de archivos y tarjetas PNG                     |
-| `styles.css`, `replay.css`               | Componentes compartidos, ilustraciones y diseño adaptable |
+| Archivos                                                   | Responsabilidad                                           |
+| ---------------------------------------------------------- | --------------------------------------------------------- |
+| `index.html`, `menu.js`                                    | Inicio y ayuda                                            |
+| `netflix.html`, `viewing.js`, `netflix.js`, `guatemala.js` | CSV, agrupación, navegación y archivo semanal público     |
+| `spotify.html`, `music.js`, `spotify.js`                   | Lectura, estadísticas e interfaz musical                  |
+| `youtube.html`, `app.js`                                   | Lectura y exploración de Takeout                          |
+| `archive.js`, `share.js`                                   | Extracción de archivos y tarjetas PNG                     |
+| `styles.css`, `replay.css`                                 | Componentes compartidos, ilustraciones y diseño adaptable |
 
-En [Settings → Pages](https://github.com/Tonymen22/replaypersonalYT/settings/pages), selecciona **Deploy from a branch**, rama `main` y carpeta `/ (root)`. Los enlaces relativos permiten servir el proyecto bajo la ruta actual. Comprueba ambas demos tras publicar.
+En [Settings → Pages](https://github.com/Tonymen22/replaypersonalYT/settings/pages), selecciona **Deploy from a branch**, rama `main` y carpeta `/ (root)`. Los enlaces relativos permiten servir el proyecto bajo la ruta actual. Comprueba las tres demos tras publicar.
 
-Proyecto independiente, sin afiliación con Spotify, YouTube ni Google.
+Proyecto independiente, sin afiliación con Netflix, Spotify, YouTube ni Google.

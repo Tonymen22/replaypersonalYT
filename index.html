@@ -2,12 +2,21 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <link rel="canonical" href="https://tonymen22.github.io/replaypersonalYT/" />
+    <meta property="og:url" content="https://tonymen22.github.io/replaypersonalYT/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:image" content="https://tonymen22.github.io/replaypersonalYT/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="REPLAY · Tus historias de Netflix, Spotify y YouTube" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>REPLAY · Spotify y YouTube</title>
+    <title>REPLAY · Netflix, Spotify y YouTube</title>
     <meta
       name="description"
-      content="Revive tu historial de Spotify y YouTube. Explora tus artistas, canciones, videos y hábitos con resúmenes privados por año."
+      content="Revive tu historial de Netflix, Spotify y YouTube. Explora tus series, artistas, videos y hábitos con resúmenes privados por año."
     />
     <meta name="theme-color" content="#151519" />
     <meta name="referrer" content="no-referrer" />
@@ -15,10 +24,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'"
     />
-    <meta property="og:title" content="REPLAY · Spotify y YouTube" />
+    <meta property="og:title" content="REPLAY · Netflix, Spotify y YouTube" />
     <meta
       property="og:description"
-      content="Revive tu historial de Spotify y YouTube. Explora tus artistas, canciones, videos y hábitos con resúmenes privados por año."
+      content="Revive tu historial de Netflix, Spotify y YouTube. Explora tus series, artistas, videos y hábitos con resúmenes privados por año."
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./replay.css" />
@@ -33,6 +42,19 @@
       <h1>Tu historia, <em>en replay.</em></h1>
       <p class="lead">Elige una plataforma y convierte tu historial en un resumen por años.</p>
       <div class="choices">
+        <a class="choice netflix" href="./netflix.html"
+          ><div class="stage">
+            <div class="object tv" aria-hidden="true">
+              <div class="screen"><i></i></div>
+              <div class="knobs"><i></i><i></i><b></b></div>
+            </div>
+          </div>
+          <div class="choice-text">
+            <h2>Netflix</h2>
+            <p>Series, maratones y capítulos que repetiste.</p>
+            <span class="cta">Mis series</span>
+          </div></a
+        >
         <a class="choice spotify" href="./spotify.html"
           ><div class="stage">
             <div class="object vinyl" aria-hidden="true"><i></i><b></b></div>
@@ -60,11 +82,23 @@
       <p class="privacy">
         <i aria-hidden="true"></i> Tus archivos se procesan en este dispositivo.
       </p>
+      <button class="recommend" id="invite">Compartir REPLAY ↗</button>
+      <p id="invite-note" role="status"></p>
       <details id="guide">
         <summary>Cómo funciona</summary>
         <p>
-          Elige Spotify o YouTube y pulsa <b>Ver un ejemplo</b> para explorar. Cuando tengas tu
+          Elige una plataforma y pulsa <b>Ver un ejemplo</b> para explorar. Cuando tengas tu
           historial, pulsa <b>Elegir mi archivo</b>. Cada persona usa su propia descarga.
+        </p>
+        <p>
+          <b>Netflix</b> · Abre
+          <a
+            href="https://www.netflix.com/viewingactivity"
+            target="_blank"
+            rel="noopener noreferrer"
+            >tu actividad de visualización</a
+          >
+          y elige <b>Descargar todo</b> al final de la lista.
         </p>
         <p>
           <b>Spotify</b> · En
