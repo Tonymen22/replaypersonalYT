@@ -121,7 +121,7 @@ node --test tests/*.cjs
 | `spotify.html`, `music.js`, `spotify.js`                   | Lectura, estadísticas e interfaz musical                  |
 | `youtube.html`, `app.js`                                   | Lectura y exploración de Takeout                          |
 | `archive.js`, `share.js`                                   | Extracción de archivos y tarjetas PNG                     |
-| `styles.css`, `replay.css`                                 | Componentes compartidos, ilustraciones y diseño adaptable |
+| `styles.css`, `replay.css`, `netflix.css`                                 | Componentes compartidos, ilustraciones y diseño adaptable |
 
 En [Settings → Pages](https://github.com/Tonymen22/replaypersonalYT/settings/pages), selecciona **Deploy from a branch**, rama `main` y carpeta `/ (root)`. Los enlaces relativos permiten servir el proyecto bajo la ruta actual. Comprueba las tres demos tras publicar.
 
