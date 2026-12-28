@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>REPLAY · Spotify</title>
+    <meta
+      name="description"
+      content="Descubre tu canción más repetida, tus artistas de cada año y el día en que más música escuchaste."
+    />
+    <meta name="theme-color" content="#151519" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta property="og:title" content="REPLAY · Spotify" />
+    <meta
+      property="og:description"
+      content="Descubre tu canción más repetida, tus artistas de cada año y el día en que más música escuchaste."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./replay.css" />
+    <script defer src="./archive.js"></script>
+    <script defer src="./share.js"></script>
+    <script defer src="./music.js"></script>
+    <script defer src="./spotify.js"></script>
+  </head>
+  <body class="spotify">
+    <header class="mast">
+      <a href="./" class="logo" aria-label="Inicio de Replay"><i></i>REPLAY</a
+      ><a href="./" class="help">Volver al inicio</a>
+    </header>
+    <main id="replay" class="spotify">
+      <noscript>Activa JavaScript para abrir tu historial.</noscript>
+      <div data-sp="home" class="import">
+        <div class="stage">
+          <div class="object vinyl" aria-hidden="true"><i></i><b></b></div>
+        </div>
+        <div class="introtext">
+          <h1>Spotify</h1>
+          <p>
+            Descubre tu canción más repetida, tus artistas de cada año y el día en que más música
+            escuchaste.
+          </p>
+          <div class="tip">
+            Usa el ZIP que descargaste de Spotify. Puedes abrirlo tal como llegó.
+          </div>
+          <label class="pick"
+            >Elegir mi archivo<input
+              type="file"
+              multiple
+              data-sp="file"
+              accept=".zip,.json,application/zip,application/json,application/x-zip-compressed"
+              aria-label="Elegir mi archivo"
+          /></label>
+          <p role="status" data-sp="status"></p>
+          <button class="wide" data-sp="demo">Ver un ejemplo</button>
+          <details class="how">
+            <summary>¿Todavía no tienes tu archivo?</summary>
+            <ol>
+              <li>
+                Abre el apartado de
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.spotify.com/account/privacy/"
+                  >privacidad de Spotify ↗</a
+                >
+                e inicia sesión.
+              </li>
+              <li>
+                Busca <b>Descargar tus datos</b> y solicita el
+                <b>historial de reproducción ampliado</b>. Confirma por correo si te lo piden.
+              </li>
+              <li>
+                Cuando esté listo, descarga el archivo del correo de Spotify. Puede tardar varios
+                días.
+              </li>
+              <li>
+                Vuelve aquí y pulsa <b>Elegir mi archivo</b>. Busca el ZIP en Descargas o en la app
+                Archivos de tu teléfono.
+              </li>
+            </ol>
+            <p>
+              Si ya lo descomprimiste, también puedes elegir los archivos JSON del historial juntos.
+            </p>
+          </details>
+          <p class="tiny">Solo tú ves el historial. Se procesa en este dispositivo.</p>
+        </div>
+      </div>
+      <div data-sp="app" class="shell" hidden>
+        <div class="row spread tools">
+          <span data-sp="source"></span><button data-sp="exit">Cerrar resumen</button>
+        </div>
+        <nav class="row tabs" data-sp="nav" aria-label="Explorar Spotify"></nav>
+        <div class="row filters">
+          <select aria-label="Período" data-sp="year"></select>
+          <details class="zone">
+            <summary>Horario</summary>
+            <select aria-label="Zona horaria" data-sp="zone"></select>
+          </details>
+        </div>
+        <div data-sp="controls"></div>
+        <section data-sp="body" aria-live="polite"></section>
+        <details>
+          <summary>Cómo se calculan las cifras</summary>
+          <p>
+            El tiempo suma los milisegundos que indica Spotify. Cada fila de música con tiempo
+            positivo cuenta como una escucha, incluso si fue breve. Las filas sin tiempo y otros
+            formatos se conservan en Historial. Los años y días se basan en la hora de fin.
+          </p>
+          <p>
+            Los saltos usan la marca de Spotify y los finales completos usan el motivo
+            <code>trackdone</code>. La duración escuchada no indica por sí sola que terminaste la
+            canción. Los datos básicos pueden omitir estas señales.
+          </p>
+          <p>
+            El artista más constante es el que aparece en más meses distintos. Para los regresos
+            buscamos pausas de al menos 365 días. Las portadas de color se generan en tu
+            dispositivo.
+          </p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <span>REPLAY</span
+      ><a
+        href="https://github.com/Tonymen22/replaypersonalYT"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Código e instrucciones</a
+      >
+    </footer>
+  </body>
+</html>

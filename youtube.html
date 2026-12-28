@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>REPLAY · YouTube</title>
+    <meta
+      name="description"
+      content="Vuelve a tus primeros videos y descubre los canales y búsquedas que marcaron cada año."
+    />
+    <meta name="theme-color" content="#151519" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta property="og:title" content="REPLAY · YouTube" />
+    <meta
+      property="og:description"
+      content="Vuelve a tus primeros videos y descubre los canales y búsquedas que marcaron cada año."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./replay.css" />
+    <script defer src="./archive.js"></script>
+    <script defer src="./share.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body class="youtube">
+    <header class="mast">
+      <a href="./" class="logo" aria-label="Inicio de Replay"><i></i>REPLAY</a
+      ><a href="./" class="help">Volver al inicio</a>
+    </header>
+    <main id="replay" class="youtube">
+      <noscript>Activa JavaScript para abrir tu historial.</noscript>
+      <div data-yt="home" class="import">
+        <div class="stage">
+          <div class="object tapeart" aria-hidden="true">
+            <div class="sticker"><i></i><b></b></div>
+            <div class="window"><i></i><i></i></div>
+            <div class="base"></div>
+          </div>
+        </div>
+        <div class="introtext">
+          <h1>YouTube</h1>
+          <p>
+            Vuelve a tus primeros videos y descubre los canales y búsquedas que marcaron cada año.
+          </p>
+          <div class="tip">
+            Usa el ZIP que descargaste de Google Takeout. Puedes abrirlo tal como llegó.
+          </div>
+          <label class="pick"
+            >Elegir mi archivo<input
+              type="file"
+              multiple
+              data-yt="file"
+              accept=".zip,.json,application/zip,application/json,application/x-zip-compressed"
+              aria-label="Elegir mi archivo"
+          /></label>
+          <p role="status" data-yt="status"></p>
+          <button class="wide" data-yt="demo">Ver un ejemplo</button>
+          <details class="how">
+            <summary>¿Todavía no tienes tu archivo?</summary>
+            <ol>
+              <li>
+                Abre
+                <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer"
+                  >Google Takeout ↗</a
+                >. Pulsa <b>Desmarcar todo</b> y marca <b>YouTube y YouTube Music</b>.
+              </li>
+              <li>
+                En los datos incluidos elige solo <b>Historial</b>. En <b>Varios formatos</b>,
+                cambia el historial de HTML a <b>JSON</b>.
+              </li>
+              <li>
+                Selecciona <b>Siguiente paso</b>, crea una exportación en ZIP y descarga el archivo
+                cuando te llegue el correo.
+              </li>
+              <li>
+                Vuelve aquí y pulsa <b>Elegir mi archivo</b>. Busca el ZIP en Descargas o en la app
+                Archivos de tu teléfono.
+              </li>
+            </ol>
+            <p>
+              Si ya lo descomprimiste, también puedes elegir los archivos JSON del historial juntos.
+            </p>
+          </details>
+          <p class="tiny">Solo tú ves el historial. Se procesa en este dispositivo.</p>
+        </div>
+      </div>
+      <div class="shell" data-yt="app" hidden>
+        <div class="row spread tools">
+          <span data-yt="source" class="tiny"></span><button data-yt="exit">Cerrar resumen</button>
+        </div>
+        <div class="row tabs" data-yt="nav"></div>
+        <div class="row filters">
+          <select data-yt="year" aria-label="Año"></select>
+          <details class="zone">
+            <summary>Horario</summary>
+            <select data-yt="zone" aria-label="Zona horaria"></select>
+          </details>
+        </div>
+        <div class="row filters">
+          <input
+            type="search"
+            data-yt="query"
+            placeholder="Buscar en esta vista"
+            aria-label="Buscar"
+          /><select data-yt="kind" aria-label="Actividad">
+            <option value="view">Reproducciones</option>
+            <option value="search">Búsquedas</option>
+            <option value="ads">Publicidad</option>
+            <option value="other">Otra actividad</option>
+            <option value="all">Archivo completo</option>
+          </select>
+        </div>
+        <div data-yt="body" aria-live="polite"></div>
+        <div data-yt="foot" class="tiny note"></div>
+        <details>
+          <summary>Cómo se cuentan los datos</summary>
+          <p>
+            Una aparición de un video con identificador de YouTube cuenta como una reproducción.
+            Puede incluir reproducciones parciales o automáticas. Takeout no indica cuántos minutos
+            viste.
+          </p>
+          <p>
+            Los videos se agrupan por identificador y los canales por su enlace o nombre disponible.
+            Las búsquedas se agrupan sin distinguir mayúsculas. Los anuncios identificados y otras
+            acciones se pueden consultar en Historial. El archivo completo conserva las filas de
+            ambos historiales, incluso si una actividad figura en los dos.
+          </p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <span>REPLAY</span
+      ><a
+        href="https://github.com/Tonymen22/replaypersonalYT"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Código e instrucciones</a
+      >
+    </footer>
+  </body>
+</html>

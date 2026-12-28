@@ -360,18 +360,6 @@
   width: 100%;
   display: block;
 }
-body {
-  margin: 0;
-  background: #e9e3f7;
-  padding: clamp(8px, 3vw, 36px);
-}
-main {
-  max-width: 680px;
-  margin: 0 auto;
-}
-#replay .shell {
-  box-shadow: 0 12px 52px #21163014;
-}
 #replay a {
   color: inherit;
 }
